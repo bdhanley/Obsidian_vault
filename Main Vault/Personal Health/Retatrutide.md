@@ -13,8 +13,9 @@ Dose: 20 units at 10mg/ml = 2mg
 ## Dose History
 - 2026-10-04 - 10 units - 1mg
 - 2026-10-09 - 20 units - 2mg
+- 2026-10-15 - 20 units - 2mg
 ## Current Remaining Reta
-11 mg as of 2026-10-09
+9 mg + new 20mg bottle as of 2026-10-15
 Source: https://vpeptide.com
 
 # Notes
