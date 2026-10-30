@@ -1,1 +1,23 @@
-{}
+{
+  "propertiesInDocument": "visible",
+  "mobileToolbarCommands": [
+    "editor:undo",
+    "editor:redo",
+    "editor:insert-table",
+    "editor:insert-codeblock",
+    "editor:toggle-blockquote",
+    "editor:insert-tag",
+    "editor:insert-link",
+    "editor:insert-wikilink",
+    "obsidian-tasks-plugin:edit-task",
+    "editor:context-menu",
+    "obsidian-reminder-plugin:show-date-chooser",
+    "command-palette:open",
+    "editor:configure-toolbar"
+  ],
+  "openBehavior": "daily",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Daily Notes",
+  "attachmentFolderPath": "/",
+  "alwaysUpdateLinks": true
+}

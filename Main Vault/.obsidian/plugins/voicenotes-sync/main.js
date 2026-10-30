@@ -443,13 +443,14 @@ class VoiceNotesSettingTab extends obsidian.PluginSettingTab {
             .addDropdown((dropdown) => {
             var _a;
             const options = {
+                '1': 'Every minute',
                 '60': 'Every 1 hour',
                 '180': 'Every 3 hours',
                 '360': 'Every 6 hours',
                 '720': 'Every 12 hours',
                 '1440': 'Every day',
             };
-            const current = String((_a = this.getSetting('syncTimeout')) !== null && _a !== void 0 ? _a : 30);
+            const current = String((_a = this.getSetting('syncTimeout')) !== null && _a !== void 0 ? _a : 180);
             if (!options[current]) {
                 options[current] = `${current} minutes`;
             }
@@ -566,7 +567,7 @@ class VoiceNotesSettingTab extends obsidian.PluginSettingTab {
             .addTextArea((text) => this.createTextAreaWithAutoresize(text, 'frontmatterTemplate', containerEl));
         new obsidian.Setting(containerEl)
             .setName('Note Template')
-            .setDesc('Template for synced notes. Available variables: {{recording_id}}, {{title}}, {{date}}, {{duration}}, {{created_at}}, {{updated_at}}, {{tags}}, {{transcript}}, {{embedded_audio_link}}, {{audio_filename}}, {{summary}}, {{tidy}}, {{points}}, {{todo}}, {{email}}, {{tweet}}, {{blog}}, {{custom}}, {{meeting_report}}, {{my_notes}}, {{parent_note}} and {{related_notes}}')
+            .setDesc('Template for synced notes. Available variables: {{recording_id}}, {{title}}, {{date}}, {{duration}}, {{created_at}}, {{updated_at}}, {{tags}}, {{topics}}, {{transcript}}, {{embedded_audio_link}}, {{audio_filename}}, {{summary}}, {{tidy}}, {{points}}, {{todo}}, {{email}}, {{tweet}}, {{blog}}, {{custom}}, {{meeting_report}}, {{my_notes}}, {{parent_note}} and {{related_notes}}')
             .addTextArea((text) => this.createTextAreaWithAutoresize(text, 'noteTemplate', containerEl));
     }
     async renderAdvancedSettings(containerEl) {
@@ -1617,6 +1618,8 @@ class RecordingUtility {
     }
 }
 
+const MANAGED_CONTENT_END = '<!-- voicenotes-sync:managed-content:end -->';
+const MANAGED_CONTENT_PATTERN = /<!-- voicenotes-sync:managed-content:start hash="([a-f0-9]+)" -->\n([\s\S]*?)\n<!-- voicenotes-sync:managed-content:end -->/;
 class VoiceNotesPlugin extends obsidian.Plugin {
     constructor(app, manifest) {
         super(app, manifest);
@@ -1632,6 +1635,7 @@ class VoiceNotesPlugin extends obsidian.Plugin {
             this.setupAutoSync();
         }
         registerCommands(this);
+        this.registerDomEvent(document, 'visibilitychange', () => this.handleVisibilityChange());
         this.registerEvent(this.app.metadataCache.on('deleted', async (deletedFile, prevCache) => {
             var _a, _b, _c;
             if ((_a = prevCache.frontmatter) === null || _a === void 0 ? void 0 : _a.recording_id) {
@@ -1650,7 +1654,7 @@ class VoiceNotesPlugin extends obsidian.Plugin {
         this.app.workspace.onLayoutReady(() => {
             // Only sync if we have a token and automatic sync is enabled
             if (this.settings.token && this.settings.automaticSync) {
-                this.sync();
+                void this.syncNowAndRestartAutoSync();
             }
         });
     }
@@ -1667,7 +1671,7 @@ class VoiceNotesPlugin extends obsidian.Plugin {
     }
     setupAutoSync() {
         this.clearAutoSync();
-        if (this.settings.automaticSync) {
+        if (this.settings.automaticSync && this.settings.token) {
             this.syncIntervalId = setInterval(() => {
                 this.sync();
             }, this.settings.syncTimeout * 60 * 1000);
@@ -1677,6 +1681,24 @@ class VoiceNotesPlugin extends obsidian.Plugin {
         if (this.syncIntervalId) {
             clearInterval(this.syncIntervalId);
             this.syncIntervalId = null;
+        }
+    }
+    async syncNowAndRestartAutoSync() {
+        this.clearAutoSync();
+        try {
+            await this.sync();
+        }
+        finally {
+            this.setupAutoSync();
+        }
+    }
+    handleVisibilityChange() {
+        const shouldSyncOnResume = document.visibilityState === 'visible' &&
+            this.settings.automaticSync &&
+            this.settings.syncTimeout === 1 &&
+            Boolean(this.settings.token);
+        if (shouldSyncOnResume) {
+            void this.syncNowAndRestartAutoSync();
         }
     }
     /**
@@ -1697,6 +1719,42 @@ class VoiceNotesPlugin extends obsidian.Plugin {
         }));
         return recordings.filter((r) => r !== null);
     }
+    hashManagedContent(content) {
+        let hash = 2166136261;
+        for (let index = 0; index < content.length; index++) {
+            hash ^= content.charCodeAt(index);
+            hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+    wrapManagedContent(content) {
+        const hash = this.hashManagedContent(content);
+        return `<!-- voicenotes-sync:managed-content:start hash="${hash}" -->\n${content}\n${MANAGED_CONTENT_END}`;
+    }
+    hasUnmodifiedManagedContent(note) {
+        const match = note.match(MANAGED_CONTENT_PATTERN);
+        return match !== null && this.hashManagedContent(match[2]) === match[1];
+    }
+    replaceManagedContent(note, content) {
+        const match = note.match(MANAGED_CONTENT_PATTERN);
+        if (!match || this.hashManagedContent(match[2]) !== match[1] || match.index === undefined) {
+            return null;
+        }
+        return (note.slice(0, match.index) +
+            this.wrapManagedContent(content) +
+            note.slice(match.index + match[0].length));
+    }
+    getLatestSyncTimestamp(recordings) {
+        if (recordings.length === 0) {
+            return this.settings.lastSyncedNoteUpdatedAt;
+        }
+        const latestTimestamp = new Date(RecordingUtility.getLatestNote(recordings).updated_at).toISOString();
+        const currentTimestamp = this.settings.lastSyncedNoteUpdatedAt;
+        if (!currentTimestamp || new Date(latestTimestamp) > new Date(currentTimestamp)) {
+            return latestTimestamp;
+        }
+        return currentTimestamp;
+    }
     async processNote(recording, voiceNotesDir, isSubnote = false, parentTitle = '', unsyncedCount) {
         try {
             if (!recording.title) {
@@ -1713,8 +1771,17 @@ class VoiceNotesPlugin extends obsidian.Plugin {
             }
             // Check if the note already exists
             const noteExists = await this.app.vault.adapter.exists(recordingPath);
-            // If the note doesn't exist, or if it's a sub-note, process it
-            if (!noteExists || isSubnote) {
+            let canRefreshExistingNote = false;
+            if (noteExists && !isSubnote) {
+                const existingFile = this.app.vault.getFileByPath(recordingPath);
+                if (existingFile) {
+                    const existingNote = await this.app.vault.read(existingFile);
+                    canRefreshExistingNote = this.hasUnmodifiedManagedContent(existingNote);
+                }
+            }
+            // New notes and subnotes use the normal rendering path. Existing top-level
+            // notes are refreshed only when their plugin-managed content is unedited.
+            if (!noteExists || isSubnote || canRefreshExistingNote) {
                 // Prepare data for the template
                 const creationTypes = ['summary', 'points', 'tidy', 'todo', 'tweet', 'blog', 'email', 'custom', 'team-summary'];
                 const creations = Object.fromEntries(creationTypes.map((type) => [
@@ -1776,10 +1843,13 @@ class VoiceNotesPlugin extends obsidian.Plugin {
                         .map((data) => `- [ ] ${data}${this.settings.todoTag ? ' #' + this.settings.todoTag : ''}`)
                         .join('\n')
                     : null;
-                // Format tags, replacing spaces with hyphens for multi-word tags
-                const formattedTags = recording.tags && recording.tags.length > 0
-                    ? recording.tags.map((tag) => `#${tag.name.replace(/\s+/g, '-')}`).join(' ')
+                const tagNames = recording.tags && recording.tags.length > 0
+                    ? recording.tags
+                        .map((tag) => (typeof tag.name === 'string' ? tag.name.trim() : ''))
+                        .filter((name) => name.length > 0)
                     : null;
+                // Format tags, replacing spaces with hyphens for multi-word tags
+                const formattedTags = tagNames && tagNames.length > 0 ? tagNames.map((name) => `#${name.replace(/\s+/g, '-')}`).join(' ') : null;
                 const context = {
                     recording_id: recording.recording_id,
                     title: recording.title,
@@ -1800,6 +1870,7 @@ class VoiceNotesPlugin extends obsidian.Plugin {
                     custom: custom ? custom.markdown_content : null,
                     meeting_report: teamSummary ? teamSummary.markdown_content : null,
                     tags: formattedTags,
+                    topics: tagNames,
                     related_notes: recording.related_notes && recording.related_notes.length > 0
                         ? recording.related_notes
                             .map((relatedNote) => `- [[${this.recordingUtility.sanitizedTitle(relatedNote.title, relatedNote.created_at)}]]`)
@@ -1822,11 +1893,21 @@ class VoiceNotesPlugin extends obsidian.Plugin {
                 const renderedFrontmatter = jinja.render(recordingIdTemplate + this.settings.frontmatterTemplate, context)
                     .replace(/\n{3,}/g, '\n\n');
                 const metadata = `---\n${renderedFrontmatter}\n---\n`;
-                note = metadata + note;
+                const renderedNoteContent = note;
+                const managedNote = this.wrapManagedContent(renderedNoteContent);
+                note = metadata + managedNote;
                 // Create or update note — re-check existence since another recording
                 // in the same sync batch may have created a file with the same title
-                if (await this.app.vault.adapter.exists(recordingPath)) {
-                    await this.app.vault.modify(this.app.vault.getFileByPath(recordingPath), note);
+                const existingFile = this.app.vault.getFileByPath(recordingPath);
+                if (existingFile && noteExists && !isSubnote) {
+                    const currentNote = await this.app.vault.read(existingFile);
+                    const refreshedNote = this.replaceManagedContent(currentNote, renderedNoteContent);
+                    if (refreshedNote !== null && refreshedNote !== currentNote) {
+                        await this.app.vault.modify(existingFile, refreshedNote);
+                    }
+                }
+                else if (existingFile) {
+                    await this.app.vault.modify(existingFile, note);
                 }
                 else {
                     await this.app.vault.create(recordingPath, note);
@@ -1842,7 +1923,7 @@ class VoiceNotesPlugin extends obsidian.Plugin {
                         updated_at: recording.updated_at,
                     });
                 }
-                if (this.settings.deleteSynced && this.settings.reallyDeleteSynced) {
+                if ((!noteExists || isSubnote) && this.settings.deleteSynced && this.settings.reallyDeleteSynced) {
                     await this.vnApi.deleteRecording(recording.recording_id);
                 }
             }
@@ -1876,7 +1957,7 @@ class VoiceNotesPlugin extends obsidian.Plugin {
         }
     }
     async sync() {
-        var _a, _b, _c;
+        var _a, _b;
         try {
             this.syncedRecording = await this.getSyncedRecordings();
             this.vnApi = new VoiceNotesApi({
@@ -1912,10 +1993,7 @@ class VoiceNotesPlugin extends obsidian.Plugin {
                     await this.processNote(recording, voiceNotesDir, false, '', unsyncedCount);
                 }
                 console.log(`Synced ${recordings.data.length} recordings from Voice Notes.`);
-                const maxTs = (_c = RecordingUtility.getLatestNote(recordings.data)) === null || _c === void 0 ? void 0 : _c.updated_at;
-                if (maxTs) {
-                    this.settings.lastSyncedNoteUpdatedAt = new Date(maxTs).toISOString();
-                }
+                this.settings.lastSyncedNoteUpdatedAt = this.getLatestSyncTimestamp(recordings.data);
                 await this.saveSettings();
             }
             new obsidian.Notice(`Voicenotes Sync complete. ${unsyncedCount.count ? unsyncedCount.count + ' recordings were not synced due to excluded tags.' : ''} `);

@@ -10,12 +10,15 @@
     "hide_everything": "# Hide everything except description and any tags\npreset hide_date_fields\npreset hide_non_date_fields\npreset hide_query_elements"
   },
   "globalQuery": "",
-  "globalFilter": "",
-  "removeGlobalFilter": false,
+  "globalFilter": "#task",
+  "removeGlobalFilter": true,
   "taskFormat": "tasksPluginEmoji",
   "setCreatedDate": false,
   "setDoneDate": true,
   "setCancelledDate": true,
+  "postpone": {
+    "dateField": "due-scheduled-start"
+  },
   "autoSuggestInEditor": true,
   "autoSuggestMinMatch": 0,
   "autoSuggestMaxItems": 20,
@@ -23,10 +26,13 @@
   "useFilenameAsScheduledDate": false,
   "filenameAsScheduledDateFormat": "",
   "filenameAsDateFolders": [],
-  "recurrenceOnNextLine": true,
+  "recurrenceOnNextLine": false,
   "removeScheduledDateOnRecurrence": false,
   "searchResults": {
     "taskCountLocation": "bottom"
+  },
+  "quickSearch": {
+    "fuzzyMatching": true
   },
   "statusSettings": {
     "coreStatuses": [
@@ -77,14 +83,6 @@
   },
   "dismissedNotices": {
     "live-preview-callout-warning": false
-  },
-  "features": {
-    "INTERNAL_TESTING_ENABLED_BY_DEFAULT": true
-  },
-  "generalSettings": {},
-  "headingOpened": {
-    "Core Statuses": true,
-    "Custom Statuses": true
   },
   "debugSettings": {
     "ignoreSortInstructions": false,

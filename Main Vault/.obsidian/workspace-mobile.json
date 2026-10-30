@@ -1,84 +1,37 @@
 {
   "main": {
-    "id": "072de29516992607",
+    "id": "5324373015726ba8",
     "type": "split",
     "children": [
       {
-        "id": "52ab977dd9a1c138",
+        "id": "4509724f8bf84da7",
         "type": "tabs",
         "children": [
           {
-            "id": "ff68758bc2a8dfdd",
+            "id": "e7a7b303c61786dc",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Personal Health/Retatrutide.md",
+                "file": "Home.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
               },
               "icon": "lucide-file",
-              "title": "Retatrutide"
-            }
-          },
-          {
-            "id": "8ab4ceb786dece60",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Guitar Pedals For Consideration.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Guitar Pedals For Consideration"
-            }
-          },
-          {
-            "id": "aaa49711073a2f54",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "T-shirt Links for Next Buy.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "T-shirt Links for Next Buy"
-            }
-          },
-          {
-            "id": "ba42280f1cdbf25d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Goal Purchases.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Goal Purchases"
-            }
-          },
-          {
-            "id": "515c99fa26cd8347",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Game Dev Concepts to Research.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Game Dev Concepts to Research"
+              "title": "Home"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -94,7 +47,7 @@
           "type": "file-explorer",
           "state": {
             "sortOrder": "alphabetical",
-            "autoReveal": false,
+            "autoReveal": true,
             "showSearch": false,
             "searchQuery": ""
           },
@@ -157,9 +110,19 @@
           "icon": "lucide-bookmark",
           "title": "Bookmarks"
         }
+      },
+      {
+        "id": "fd2ebd7457ed32f1",
+        "type": "leaf",
+        "state": {
+          "type": "file-tree-view",
+          "state": {},
+          "icon": "sheets-in-box",
+          "title": "File Tree"
+        }
       }
     ],
-    "currentTab": 0
+    "currentTab": 5
   },
   "right": {
     "id": "3886cf78355e4045",
@@ -171,7 +134,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "Game Dev Concepts to Research.md",
+            "file": "Dates/2026-10-26.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -190,7 +153,7 @@
         "state": {
           "type": "outgoing-link",
           "state": {
-            "file": "Home.md",
+            "file": "Dates/2026-10-26.md",
             "linksCollapsed": false,
             "unlinkedCollapsed": true
           },
@@ -204,7 +167,7 @@
         "state": {
           "type": "outline",
           "state": {
-            "file": "Home.md",
+            "file": "Dates/2026-10-26.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
@@ -214,61 +177,83 @@
         }
       },
       {
-        "id": "28385442ceed7596",
+        "id": "0fec4301734407c8",
         "type": "leaf",
         "state": {
-          "type": "reminder-list",
+          "type": "advanced-tables-toolbar",
           "state": {},
-          "icon": "clock",
-          "title": "Reminders"
+          "icon": "spreadsheet",
+          "title": "Advanced Tables"
+        }
+      },
+      {
+        "id": "966b7ba8f6d60e18",
+        "type": "leaf",
+        "state": {
+          "type": "review-queue-list-view",
+          "state": {},
+          "icon": "lucide-ghost",
+          "title": "review-queue-list-view"
         }
       }
     ],
-    "currentTab": 0
+    "currentTab": 3
   },
   "left-ribbon": {
     "hiddenItems": {
+      "homepage:Open homepage": false,
+      "obsidian-git:Open Git source control": false,
       "switcher:Open quick switcher": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
       "daily-notes:Open today's daily note": false,
-      "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "obsidian-excalidraw-plugin:New drawing": false
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "obsidian-read-it-later:ReadItLater: Create from clipboard": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-spaced-repetition:Review flashcards": false,
+      "file-tree-alternative:File Tree Alternative Plugin": false
     }
   },
-  "active": "515c99fa26cd8347",
+  "active": "966b7ba8f6d60e18",
   "lastOpenFiles": [
-    "Game Dev Concepts to Research.md",
-    "Guitar Pedals For Consideration.md",
-    "Goal Purchases.md",
-    "Personal Health/Retatrutide.md",
-    "T-shirt Links for Next Buy.md",
-    "voicenotes/2026-10-08 To-dos email Chase Bliss pedal repair, code reviews, steam clean bed, laundry.md",
-    "voicenotes/2026-10-08 Plan to remove basement bed and clean mattress upstairs.md",
-    "voicenotes/2026-09-15 Rolling Stones and Pina Black recommendation seek Tome.md",
     "Home.md",
-    "2026-08-18.md",
+    "Shopping/DL380 G10 Purchases.md",
+    "Hobbies/Server Rack/DL380 G10 Accessories.md",
+    "Hobbies/Server Rack/DL380 G10 RAM.md",
+    "Hobbies/Server Rack/DL380 G10 Rails.md",
+    "Journal/2026-10-30.md",
+    "Journal/2026-10-26.md",
+    "Hobbies/Server Rack/DL380 G10 SSDs.md",
+    "Hobbies/Server Rack",
+    "Journal/2026-10-29.md",
+    "Personal Health/Rilmaz Log.md",
+    "Personal Health/Etizolam Log.md",
+    "Personal Health/Retatrutide.md",
+    "Personal Health/Bromazolam Log.md",
+    "Journal/2026-10-28.md",
+    "Daily Notes",
+    "Journal/2026-10-27.md",
+    "Untitled.md",
+    "Journal/2026-10-20.md",
+    "Journal/2016-10-25.md",
+    "Journal/2016-10-21.md",
+    "Personal Health/Drawing 2026-10-26 09.10.30.excalidraw.md",
+    "Personal Health/Tina.md",
+    "Journal",
+    "Journal/2026-10-19.md",
+    "Shopping/Goal Purchases.md",
+    "Templates/Table Template.md",
+    "Shopping",
+    "Game Dev",
+    "Game Dev/Game Dev Concepts to Research.md",
+    "---.md",
+    "Templates",
+    "Untitled.canvas",
+    "Untitled.base",
     "Hobbies",
     "Personal Health",
-    "2026-08-21.md",
-    "voicenotes/2026-08-25 Vet visit Jackie dewormer, vomiting watch, fecal sample follow-up.md",
-    "Untitled.base",
-    "voicenotes/2026-09-06 Ritatracide dosing schedule start 2 mg Sept 4, increase to 3 mg Oct 4.md",
-    "voicenotes/2026-09-04 First RETA dose 2 mg start of four-month plan.md",
-    "voicenotes/2026-08-25 Plan to clean basement by bagging cables and clearing containers.md",
-    "voicenotes/2026-08-25 Remove empty cardboard boxes and discard 3D printer plastic waste.md",
-    "voicenotes/2026-08-25 Quick bedroom cleanup plan bed items, bag dirty clothes, then kitchen.md",
-    "voicenotes/2026-08-28 Tirzepatide reconstitution math 30 mg with 1.2 mL dosing plan.md",
-    "voicenotes/2026-08-25 Thanks to Aaron.md",
-    "voicenotes/2026-08-22 Slept most of the day; need to work on Jackie’s basement.md",
-    "voicenotes/2026-08-21 Jenkins migration to new VM with K3s volumes, TLS, and ingress updates.md",
-    "voicenotes/2026-08-21 Plan to clean basement floor in stages and request PTO for safety.md",
-    "voicenotes/2026-08-20 Plan to build Rust and Slint home wall panel UI.md",
-    "voicenotes/2026-08-19 Debugging Jenkins login failure direct vs proxy with OIDCEntra SSO.md",
-    "voicenotes/2026-08-19 Testing Make webhook automation.md",
-    "voicenotes/2026-08-19 Task list post chat, work on proposal, do shift, check on guy.md",
     "voicenotes"
   ]
 }

@@ -1,6 +1,20 @@
 [
   "voicenotes-sync",
-  "obsidian-excalidraw-plugin",
+  "table-editor-obsidian",
+  "obsidian-admonition",
+  "dataview",
+  "nldates-obsidian",
+  "dataview-serializer",
+  "templater-obsidian",
+  "obsidian-read-it-later",
+  "obsidian-spaced-repetition",
+  "file-tree-alternative",
   "obsidian-tasks-plugin",
-  "obsidian-reminder-plugin"
+  "url-into-selection",
+  "tag-wrangler",
+  "periodic-notes",
+  "obsidian-rollover-daily-todos",
+  "auto-note-mover",
+  "homepage",
+  "obsidian-linter"
 ]
