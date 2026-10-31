@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Home.md",
+                "file": "Hobbies/Server Rack/DL380 G10 SSDs.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Home"
+              "title": "DL380 G10 SSDs"
             }
           }
         ]
@@ -202,7 +202,6 @@
   "left-ribbon": {
     "hiddenItems": {
       "homepage:Open homepage": false,
-      "obsidian-git:Open Git source control": false,
       "switcher:Open quick switcher": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
@@ -216,16 +215,21 @@
       "file-tree-alternative:File Tree Alternative Plugin": false
     }
   },
-  "active": "966b7ba8f6d60e18",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
     "Home.md",
-    "Shopping/DL380 G10 Purchases.md",
-    "Hobbies/Server Rack/DL380 G10 Accessories.md",
     "Hobbies/Server Rack/DL380 G10 RAM.md",
-    "Hobbies/Server Rack/DL380 G10 Rails.md",
-    "Journal/2026-10-30.md",
-    "Journal/2026-10-26.md",
+    "Hobbies/Server Rack/DL380 G10 Rack Cabinet.md",
+    "Hobbies/Server Rack/TP-Link TL-SG1428PE.md",
     "Hobbies/Server Rack/DL380 G10 SSDs.md",
+    "Hobbies/Server Rack/DL380 G10 Rails.md",
+    "Hobbies/Server Rack/DL380 G10 Accessories.md",
+    "Journal/2026-10-30.md",
+    "Pasted image 20261030234814.png",
+    "Pasted image 20261030234349.png",
+    "Pasted image 20261030234020.png",
+    "Shopping/DL380 G10 Purchases.md",
+    "Journal/2026-10-26.md",
     "Hobbies/Server Rack",
     "Journal/2026-10-29.md",
     "Personal Health/Rilmaz Log.md",
@@ -247,8 +251,6 @@
     "Templates/Table Template.md",
     "Shopping",
     "Game Dev",
-    "Game Dev/Game Dev Concepts to Research.md",
-    "---.md",
     "Templates",
     "Untitled.canvas",
     "Untitled.base",
