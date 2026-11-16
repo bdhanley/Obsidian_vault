@@ -3,7 +3,6 @@ recording_id: dsRmLXvj
 duration: 32s
 created_at: 2026-08-25
 updated_at: 2026-10-08
-
 ---
 # Quick bedroom cleanup plan: bed items, bag dirty clothes, then kitchen
 

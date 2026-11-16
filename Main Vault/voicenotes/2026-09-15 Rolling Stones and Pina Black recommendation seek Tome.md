@@ -3,7 +3,6 @@ recording_id: ckvfwIXD
 duration: 9s
 created_at: 2026-09-15
 updated_at: 2026-09-15
-
 ---
 # Rolling Stones and Pina Black recommendation: seek Tome
 

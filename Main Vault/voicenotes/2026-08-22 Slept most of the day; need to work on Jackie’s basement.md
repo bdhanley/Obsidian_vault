@@ -3,7 +3,6 @@ recording_id: dQORCsqd
 duration: 15s
 created_at: 2026-08-22
 updated_at: 2026-08-22
-
 ---
 # Slept most of the day; need to work on Jackie’s basement
 

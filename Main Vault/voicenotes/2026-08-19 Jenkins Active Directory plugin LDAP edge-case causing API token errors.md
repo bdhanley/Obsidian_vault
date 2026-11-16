@@ -3,7 +3,6 @@ recording_id: kJP2pVCo
 duration: 3m33s
 created_at: 2026-08-19
 updated_at: 2026-08-19
-
 ---
 # Jenkins Active Directory plugin LDAP edge-case causing API token errors
 

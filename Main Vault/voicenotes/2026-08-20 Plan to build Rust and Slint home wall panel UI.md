@@ -3,7 +3,6 @@ recording_id: ylTCfKKS
 duration: 36s
 created_at: 2026-08-20
 updated_at: 2026-08-21
-
 ---
 # Plan to build Rust and Slint home wall panel UI
 

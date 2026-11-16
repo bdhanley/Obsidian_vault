@@ -3,7 +3,6 @@ recording_id: I1h73jLC
 duration: 21s
 created_at: 2026-08-19
 updated_at: 2026-08-19
-
 ---
 # Task list: post chat, work on proposal, do shift, check on guy
 

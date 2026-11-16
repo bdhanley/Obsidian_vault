@@ -3,7 +3,6 @@ recording_id: ONrMClzr
 duration: 35s
 created_at: 2026-08-25
 updated_at: 2026-10-08
-
 ---
 # Remove empty cardboard boxes and discard 3D printer plastic waste
 

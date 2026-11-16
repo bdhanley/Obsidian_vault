@@ -3,7 +3,6 @@ recording_id: n6jjEb5d
 duration: 4m22s
 created_at: 2026-08-19
 updated_at: 2026-08-19
-
 ---
 # Debugging Jenkins login failure direct vs proxy with OIDC/Entra SSO
 

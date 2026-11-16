@@ -3,7 +3,6 @@ recording_id: 5xCUW6jN
 duration: 10s
 created_at: 2026-08-19
 updated_at: 2026-08-19
-
 ---
 # Testing Make webhook automation
 

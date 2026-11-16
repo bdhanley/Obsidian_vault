@@ -3,7 +3,6 @@ recording_id: eaBYtf4D
 duration: 49s
 created_at: 2026-08-25
 updated_at: 2026-08-25
-#Basement-Cleanup
 ---
 # Plan to clean basement by bagging cables and clearing containers
 

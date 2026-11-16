@@ -3,7 +3,6 @@ recording_id: hQSagxAe
 duration: 25s
 created_at: 2026-09-04
 updated_at: 2026-09-04
-
 ---
 # First RETA dose: 2 mg start of four-month plan
 

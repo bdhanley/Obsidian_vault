@@ -3,7 +3,6 @@ recording_id: RvRwKbxG
 duration: 1m26s
 created_at: 2026-10-08
 updated_at: 2026-10-08
-
 ---
 # Plan to remove basement bed and clean mattress upstairs
 

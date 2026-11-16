@@ -3,7 +3,6 @@ recording_id: BMw9lCcy
 duration: 46s
 created_at: 2026-08-21
 updated_at: 2026-08-21
-
 ---
 # Plan to clean basement floor in stages and request PTO for safety
 

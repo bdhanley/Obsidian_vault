@@ -9,9 +9,8 @@
     "editor:insert-tag",
     "editor:insert-link",
     "editor:insert-wikilink",
-    "obsidian-tasks-plugin:edit-task",
-    "editor:context-menu",
-    "obsidian-reminder-plugin:show-date-chooser",
+    "table-editor-obsidian:evaluate-formulas",
+    "editor:toggle-bullet-list",
     "command-palette:open",
     "editor:configure-toolbar"
   ],

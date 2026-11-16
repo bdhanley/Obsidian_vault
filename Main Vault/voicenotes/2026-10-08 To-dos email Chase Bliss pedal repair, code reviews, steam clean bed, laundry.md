@@ -3,7 +3,6 @@ recording_id: g2dBqFdh
 duration: 43s
 created_at: 2026-10-08
 updated_at: 2026-10-08
-
 ---
 # To-dos: email Chase Bliss pedal repair, code reviews, steam clean bed, laundry
 

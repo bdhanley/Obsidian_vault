@@ -1,7 +1,7 @@
 ---
-tags: 
-    - DL380 
-    - Rack_Cabinet
+tags:
+  - DL380
+  - Rack_Cabinet
 ---
 ## Depth of the DL380
 The depth of the #DL380 679mm. We also need additional room for wires and airflow. 

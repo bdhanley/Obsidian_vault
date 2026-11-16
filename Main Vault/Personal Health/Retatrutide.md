@@ -8,6 +8,10 @@ tags:
 ## First Dose
 Date: September 4th, 2026
 Dose: 20 units at 10mg/ml = 2mg
+
+## Current Bottle
+Same as above at 3mg
+
 ## Dose Changes
 * Upped from 1mg to 2mg 2026-10-09
 ## Dose Log
@@ -20,11 +24,13 @@ Dose: 20 units at 10mg/ml = 2mg
 | [[2026-10-15]] | 20    | 2mg        |
 | [[2026-10-20]] | 20    | 2mg        |
 | [[2026-10-26]] | 30    | 3mg        |
-
+| [[2026-11-12]] | 30    | 3mg        |
+<!-- TBLFM: @>$2=@-1$2 -->
+<!-- TBLFM: @>$3=@-1$3 -->
 ## Remaining Reta
 ---
 ### Current Remaining Reta
-4mg + new 20mg bottle as of 2026-10-21
+17mg as of [[2026-11-13]]
 Source: https://vpeptide.com
 
 # Notes

@@ -3,7 +3,6 @@ recording_id: vv7F0M5w
 duration: 22m36s
 created_at: 2026-08-21
 updated_at: 2026-08-21
-#Meeting
 ---
 # Jenkins migration to new VM with K3s volumes, TLS, and ingress updates
 

@@ -3,7 +3,6 @@ recording_id: 5VMAax9c
 duration: 1m38s
 created_at: 2026-08-17
 updated_at: 2026-08-18
-#Godot
 ---
 # Godot skeleton repos for first- and third-person controller boilerplate
 

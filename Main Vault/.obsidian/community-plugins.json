@@ -8,12 +8,14 @@
   "obsidian-read-it-later",
   "obsidian-spaced-repetition",
   "file-tree-alternative",
-  "obsidian-tasks-plugin",
   "url-into-selection",
   "tag-wrangler",
   "periodic-notes",
   "obsidian-rollover-daily-todos",
-  "auto-note-mover",
   "homepage",
-  "obsidian-linter"
+  "obsidian-linter",
+  "tasknotes",
+  "obsidian-style-settings",
+  "pretty-properties",
+  "drawio-editor"
 ]

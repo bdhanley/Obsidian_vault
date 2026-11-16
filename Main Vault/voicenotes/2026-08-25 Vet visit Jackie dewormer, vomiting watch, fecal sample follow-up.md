@@ -3,7 +3,6 @@ recording_id: eOvLMOJo
 duration: 3m12s
 created_at: 2026-08-25
 updated_at: 2026-08-25
-
 ---
 # Vet visit: Jackie dewormer, vomiting watch, fecal sample follow-up
 

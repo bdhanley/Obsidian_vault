@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "4509724f8bf84da7",
+        "id": "e76153a4a786657f",
         "type": "tabs",
         "children": [
           {
-            "id": "e7a7b303c61786dc",
+            "id": "22767b92bd436845",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Hobbies/Server Rack/DL380 G10 SSDs.md",
+                "file": "Journal/2026-11-16.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "DL380 G10 SSDs"
+              "title": "2026-11-16"
             }
           }
         ]
@@ -61,7 +61,7 @@
         "state": {
           "type": "search",
           "state": {
-            "query": "",
+            "query": "tag:Server",
             "matchingCase": false,
             "explainSearch": false,
             "collapseAll": false,
@@ -106,13 +106,16 @@
         "type": "leaf",
         "state": {
           "type": "bookmarks",
-          "state": {},
+          "state": {
+            "showSearch": false,
+            "searchQuery": ""
+          },
           "icon": "lucide-bookmark",
           "title": "Bookmarks"
         }
       },
       {
-        "id": "fd2ebd7457ed32f1",
+        "id": "f149a19b9e912161",
         "type": "leaf",
         "state": {
           "type": "file-tree-view",
@@ -212,50 +215,59 @@
       "obsidian-read-it-later:ReadItLater: Create from clipboard": false,
       "templater-obsidian:Templater": false,
       "obsidian-spaced-repetition:Review flashcards": false,
-      "file-tree-alternative:File Tree Alternative Plugin": false
+      "file-tree-alternative:File Tree Alternative Plugin": false,
+      "tasknotes:Open mini calendar view": false,
+      "tasknotes:Open calendar view": false,
+      "tasknotes:Open tasks view": false,
+      "tasknotes:Open agenda view": false,
+      "tasknotes:Open Kanban board": false,
+      "tasknotes:Open Pomodoro timer": false,
+      "tasknotes:Open Pomodoro statistics": false,
+      "tasknotes:Create new task": false,
+      "periodic-notes:Open today": false
     }
   },
-  "active": "e7a7b303c61786dc",
+  "active": "22767b92bd436845",
   "lastOpenFiles": [
+    "Personal Health/Etizolam Log.md",
+    "Personal Health/Bromazolam Log.md",
+    "ReadItLater Inbox/md-advanced-tablesdocsformulas.md at main · tgrosingermd-advanced-tables.md",
+    "Personal Health/Retatrutide.md",
+    "Personal Health/Rilmaz Log.md",
+    "Journal/2026-11-13.md",
     "Home.md",
-    "Hobbies/Server Rack/DL380 G10 RAM.md",
-    "Hobbies/Server Rack/DL380 G10 Rack Cabinet.md",
+    "ReadItLater Inbox/Hardware Debugging for Reverse Engineers Part 2 JTAG, SSDs and Firmware Extraction.md",
+    "ReadItLater Inbox",
+    "Hobbies/Firmware - Links for Later Reading.md",
+    "Hobbies/Server Rack/Network Diagram.io.md",
+    "Hobbies/Server Rack/Network Diagram.md",
+    "Hobbies/Guitar Pedals For Consideration.md",
+    "Journal/2026-10-20.md",
+    "Journal/2016-10-21.md",
+    "Hobbies/Server Rack/Network Diagrams.md",
+    "Untitled.base",
+    "2026-11-12.md",
+    "Hobbies/Server Rack/Inventory.md",
     "Hobbies/Server Rack/TP-Link TL-SG1428PE.md",
-    "Hobbies/Server Rack/DL380 G10 SSDs.md",
-    "Hobbies/Server Rack/DL380 G10 Rails.md",
-    "Hobbies/Server Rack/DL380 G10 Accessories.md",
+    "Personal Health/Tina.md",
+    "Journal/2026-10-29.md",
+    "TaskNotes/Views/tasks-default.base",
+    "TaskNotes/Start Here.md",
+    "TaskNotes/Views/relationships.base",
+    "TaskNotes/Views/pomodoro-stats.base",
+    "TaskNotes/Views/agenda-default.base",
+    "TaskNotes/Views/calendar-default.base",
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "TaskNotes/Views",
+    "2026-11-02.md",
+    "Daily Notes/2026-11-02.md",
+    "Templates/Daily Note.md",
+    "Journal/2026-11-02.md",
+    "Pasted image 20261030234349.png",
     "Journal/2026-10-30.md",
     "Pasted image 20261030234814.png",
-    "Pasted image 20261030234349.png",
     "Pasted image 20261030234020.png",
-    "Shopping/DL380 G10 Purchases.md",
-    "Journal/2026-10-26.md",
-    "Hobbies/Server Rack",
-    "Journal/2026-10-29.md",
-    "Personal Health/Rilmaz Log.md",
-    "Personal Health/Etizolam Log.md",
-    "Personal Health/Retatrutide.md",
-    "Personal Health/Bromazolam Log.md",
-    "Journal/2026-10-28.md",
-    "Daily Notes",
-    "Journal/2026-10-27.md",
-    "Untitled.md",
-    "Journal/2026-10-20.md",
-    "Journal/2016-10-25.md",
-    "Journal/2016-10-21.md",
-    "Personal Health/Drawing 2026-10-26 09.10.30.excalidraw.md",
-    "Personal Health/Tina.md",
-    "Journal",
-    "Journal/2026-10-19.md",
-    "Shopping/Goal Purchases.md",
-    "Templates/Table Template.md",
-    "Shopping",
-    "Game Dev",
-    "Templates",
-    "Untitled.canvas",
-    "Untitled.base",
-    "Hobbies",
-    "Personal Health",
-    "voicenotes"
+    "Untitled.canvas"
   ]
 }

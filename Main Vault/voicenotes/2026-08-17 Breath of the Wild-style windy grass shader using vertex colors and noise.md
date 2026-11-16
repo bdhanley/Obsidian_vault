@@ -3,7 +3,6 @@ recording_id: vdqbtAYK
 duration: 2m38s
 created_at: 2026-08-17
 updated_at: 2026-08-17
-#Godot
 ---
 # Breath of the Wild-style windy grass shader using vertex colors and noise
 

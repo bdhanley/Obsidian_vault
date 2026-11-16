@@ -3,7 +3,6 @@ recording_id: welcome_915571
 duration: 47s
 created_at: 2026-08-16
 updated_at: 2026-08-16
-
 ---
 # Welcome to Voicenotes
 
