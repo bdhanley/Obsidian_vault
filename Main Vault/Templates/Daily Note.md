@@ -20,3 +20,4 @@ tags:
 
 
 ## Random Notes
+<%* await tp.file.move("Journals/" + tp.file.title) %>

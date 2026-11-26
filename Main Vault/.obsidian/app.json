@@ -12,7 +12,10 @@
     "table-editor-obsidian:evaluate-formulas",
     "editor:toggle-bullet-list",
     "command-palette:open",
-    "editor:configure-toolbar"
+    "tasknotes:create-inline-task",
+    "editor:configure-toolbar",
+    "editor:toggle-numbered-list",
+    "editor:toggle-code"
   ],
   "openBehavior": "daily",
   "newFileLocation": "folder",

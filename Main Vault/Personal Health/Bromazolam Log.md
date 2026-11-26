@@ -20,5 +20,7 @@ Remember, the half life is almost a day, people equate it to 4 times the strengt
 | [[2026-11-08]] | 2mg      | 2mg         | Wcw    |
 | [[2026-11-10]] | 2mg      | 2mg         | Wcw    |
 | [[2026-11-13]] | 2mg      | 2mg         | WcW    |
+| [[2026-11-16]] | 2mg      | 2mg         | WcW    |
+| [[2026-11-20]] | 2mg      | 2mg         | WcW    |
 <!-- TBLFM: @>$3=@-1$3 -->
 <!-- TBLFM: @>$4=@-1$4 -->

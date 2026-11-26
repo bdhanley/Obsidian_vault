@@ -1,0 +1,7 @@
+{
+  "fileNameContainsDate": true,
+  "formatterID": "mdtable",
+  "outputFolder": "Errors",
+  "logLevel": "warn",
+  "debounceWrites": true
+}

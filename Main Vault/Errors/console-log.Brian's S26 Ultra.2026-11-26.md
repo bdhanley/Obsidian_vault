@@ -1,0 +1,2 @@
+| Timestamp | Originator | Level | Message |
+| --------- | ---------- | ----- | ------- |
